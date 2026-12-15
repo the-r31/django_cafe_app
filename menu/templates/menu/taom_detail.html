@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ taom.nomi }} — Cafe</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: #f7f4ee;
+            color: #282c25;
+            font-family: system-ui, sans-serif;
+            line-height: 1.6;
+        }
+        main { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+        nav { margin-bottom: 24px; }
+        nav a {
+            display: inline-block;
+            padding: 10px 18px;
+            border: 1px solid #667857;
+            border-radius: 8px;
+            color: #35482b;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        nav a:hover { background: #35482b; color: white; }
+        a:focus-visible { outline: 3px solid #a55a21; outline-offset: 4px; }
+        article { padding: 32px; border: 1px solid #dedfd5; border-radius: 12px; background: white; }
+        .eyebrow { margin: 0; color: #536345; font-weight: 700; letter-spacing: .12em; }
+        h1 { margin: 8px 0 16px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; overflow-wrap: anywhere; }
+        .price { margin: 0; color: #35482b; font-size: 1.25rem; font-weight: 700; }
+        h2 { margin: 32px 0 8px; font-size: 1.25rem; }
+        .description { margin: 0; color: #5c6357; overflow-wrap: anywhere; }
+        @media (max-width: 480px) {
+            main { padding: 32px 16px; }
+            article { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <nav aria-label="Menyu navigatsiyasi">
+            <a href="{% url 'menu:index' %}">← Menyuga qaytish</a>
+        </nav>
+
+        <article>
+            <header>
+                <p class="eyebrow">CAFE</p>
+                <h1>{{ taom.nomi }}</h1>
+                <p class="price">{{ taom.narxi|floatformat:2 }} so‘m</p>
+            </header>
+            <h2>Taom haqida</h2>
+            <p class="description">{{ taom.tavsifi|default:"Tavsif kiritilmagan."|linebreaksbr }}</p>
+        </article>
+    </main>
+</body>
+</html>
